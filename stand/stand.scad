@@ -63,7 +63,7 @@ joint_teeth = 24; // 360 / 24 = 15 degree steps
 tooth_slope = 0.1;
 // Portion of each crest to flatten, so the sides of the teeth make contact first
 tooth_crest_clip = 0.12;
-ear_thickness = 8;
+ear_thickness = 6;
 // Keeps everything but the teeth away from the neighboring part
 joint_relief = 0.45;
 
@@ -81,15 +81,13 @@ bolt_head_height = 6;
 /* [Arm] */
 // Distance between the two joints
 arm_length = 70;
-arm_thickness = 8;
+arm_thickness = 6;
 arm_width = 13;
 
 /* [Base] */
-// Center to corner
-base_radius = 55;
-base_thickness = 5;
-base_rim = 9;
-base_spoke = 8;
+// Size of the base compared to the PCB, which is about 149mm from tip to tip
+base_scale = 0.8;
+base_thickness = 2.2;
 base_pivot_height = 22;
 
 /* [Hidden] */
@@ -224,14 +222,16 @@ module bolt() {
 module arm() {
     difference() {
         union() {
-            for (y = [0, arm_length]) back(y) joint_end(arm_thickness);
-            down(arm_thickness)
+            for (y = [0, arm_length]) back(y) joint_end(arm_thickness + 1);
+            down(arm_thickness + 1)
                 cuboid(
-                    [arm_width, arm_length, arm_thickness - body_recess],
-                    chamfer=1, edges="Y",
+                    [arm_width, arm_length, arm_thickness + 1 - body_recess],
+                    chamfer=1, edges=[TOP+LEFT, TOP+RIGHT],
                     anchor=BOTTOM+FRONT
                 );
         }
+        // Trim the extra 1mm in a single cut, so that the bottom is perfectly flat
+        down(arm_thickness) cuboid([200, 3 * arm_length, 10], anchor=TOP);
         for (y = [0, arm_length]) back(y) {
             // Remove the parts of the bar that stick into the joint's center
             down(arm_thickness)
@@ -312,21 +312,12 @@ module holder() {
     }
 }
 
-// Hexagonal rim with spokes, like a simplified snowflake
+// Scaled down copy of the PCB, with one of its tips pointing forward
 module base() {
     foot = joint_diameter + 8;
-    // Rim width is measured perpendicular to the sides
-    inner_radius = base_radius - base_rim / cos(30);
 
-    linear_extrude(base_thickness) {
-        difference() {
-            hexagon(r=base_radius, rounding=4, spin=30);
-            hexagon(r=inner_radius, rounding=2, spin=30);
-        }
-        zrot_copies(n=6, sa=30)
-            rect([base_radius - base_rim, base_spoke], anchor=LEFT);
-        hexagon(r=foot / 2 + 5, rounding=2, spin=30);
-    }
+    linear_extrude(base_thickness)
+        scale(base_scale) snowflake_board($fn=32);
 
     up(base_pivot_height) ear() hull() {
         circle(r=ear_radius);
