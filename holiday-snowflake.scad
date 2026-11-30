@@ -87,13 +87,22 @@ module secondary_branch(
 //        left(x) back(y) rect(0.2);
 //    }
 //}
+// Dimensions needed by other files (`use` imports functions and modules, but not variables).
+// Note: middle_diameter is passed to regular_ngon() as a radius.
+function snowflake_hex_radius() = middle_diameter;
+function snowflake_branch_thickness() = branch_thickness;
+
 // Rotated so it has vertical primary branches.
 // This will make it easier to address the LEDs starting with the "North" branch.
-zrot(90) {
-    central_hexagon(middle_diameter);
-    rot_copies(n=6) {
-        primary_branch(radius);
-        zrot(30) primary_branch(radius*1.1/2);
-        secondary_branch(secondary_branch_1_offset, secondary_branch_1_length);
+module snowflake_board() {
+    zrot(90) {
+        central_hexagon(middle_diameter);
+        rot_copies(n=6) {
+            primary_branch(radius);
+            zrot(30) primary_branch(radius*1.1/2);
+            secondary_branch(secondary_branch_1_offset, secondary_branch_1_length);
+        }
     }
 }
+
+snowflake_board();

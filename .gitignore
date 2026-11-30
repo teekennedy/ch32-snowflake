@@ -20,6 +20,11 @@ fp-lib-table
 !*/jlcpcb/corrections.csv
 */*-gerbers/
 
+# 3D print files
+*.obj
+*.stl
+*.3mf
+
 # build files
 *.bin
 *.elf
