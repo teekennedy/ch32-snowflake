@@ -68,6 +68,90 @@
 		)
 	)
 	(attr exclude_from_pos_files)
+	(fp_line
+		(start -3 -2)
+		(end -3 2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ef9ffdcd-03be-4e60-b7f9-1c370eb5e9f1")
+	)
+	(fp_line
+		(start -2 3)
+		(end 2 3)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7e38746e-d1fb-44fa-9362-2d0b37fef025")
+	)
+	(fp_line
+		(start 2 -3)
+		(end -2 -3)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fe941ced-ff7f-4df2-8ec6-5aaeab39e1e6")
+	)
+	(fp_line
+		(start 3 -2)
+		(end 3 2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "07ec0db3-2bd2-443f-9cb8-71f81453b541")
+	)
+	(fp_arc
+		(start -3 -2)
+		(mid -2.707107 -2.707107)
+		(end -2 -3)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8631b6ea-e862-453c-acf7-ee9cbc1366df")
+	)
+	(fp_arc
+		(start -2 3)
+		(mid -2.707107 2.707107)
+		(end -3 2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "52e32a28-a1b1-4896-b646-f4b0b215bb98")
+	)
+	(fp_arc
+		(start 2 -3)
+		(mid 2.707107 -2.707107)
+		(end 3 -2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "075b4eb5-0bd7-427f-a863-53ee5ea5c863")
+	)
+	(fp_arc
+		(start 3 2)
+		(mid 2.707107 2.707107)
+		(end 2 3)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6ffc8c39-9e60-4cce-b6b2-55c9250ca7e7")
+	)
 	(fp_poly
 		(pts
 			(xy 1.260577 -2.490604) (xy 1.283113 -2.488674) (xy 1.305418 -2.485109) (xy 1.327404 -2.479925) (xy 1.348982 -2.47314)
@@ -294,6 +378,14 @@
 		(layers "F.Cu")
 		(roundrect_rratio 0.1875)
 		(uuid "fa9568dc-ea58-4bcd-9457-d6dcbb091034")
+	)
+	(group ""
+		(uuid "2abfadc6-7d6d-4970-afae-524a5667f62d")
+		(members "075b4eb5-0bd7-427f-a863-53ee5ea5c863" "07ec0db3-2bd2-443f-9cb8-71f81453b541"
+			"52e32a28-a1b1-4896-b646-f4b0b215bb98" "6ffc8c39-9e60-4cce-b6b2-55c9250ca7e7"
+			"7e38746e-d1fb-44fa-9362-2d0b37fef025" "8631b6ea-e862-453c-acf7-ee9cbc1366df"
+			"ef9ffdcd-03be-4e60-b7f9-1c370eb5e9f1" "fe941ced-ff7f-4df2-8ec6-5aaeab39e1e6"
+		)
 	)
 	(group ""
 		(uuid "de4d328f-185f-441b-ae57-e81e1318e243")
