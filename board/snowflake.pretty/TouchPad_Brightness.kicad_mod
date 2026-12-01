@@ -72,7 +72,7 @@
 		(start -3 -2)
 		(end -3 2)
 		(stroke
-			(width 0.15)
+			(width 0.2)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -82,7 +82,7 @@
 		(start -2 3)
 		(end 2 3)
 		(stroke
-			(width 0.15)
+			(width 0.2)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -92,7 +92,7 @@
 		(start 2 -3)
 		(end -2 -3)
 		(stroke
-			(width 0.15)
+			(width 0.2)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -102,7 +102,7 @@
 		(start 3 -2)
 		(end 3 2)
 		(stroke
-			(width 0.15)
+			(width 0.2)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -113,7 +113,7 @@
 		(mid -2.707107 -2.707107)
 		(end -2 -3)
 		(stroke
-			(width 0.15)
+			(width 0.2)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -124,7 +124,7 @@
 		(mid -2.707107 2.707107)
 		(end -3 2)
 		(stroke
-			(width 0.15)
+			(width 0.2)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -135,7 +135,7 @@
 		(mid 2.707107 -2.707107)
 		(end 3 -2)
 		(stroke
-			(width 0.15)
+			(width 0.2)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -146,7 +146,7 @@
 		(mid 2.707107 2.707107)
 		(end 2 3)
 		(stroke
-			(width 0.15)
+			(width 0.2)
 			(type solid)
 		)
 		(layer "F.SilkS")
