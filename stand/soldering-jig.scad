@@ -5,11 +5,11 @@ include <BOSL2/std.scad>
 $fn=64;
 
 // Diameter of the jig's main platform
-platform_diameter = 125;
-platform_height = 20;
+platform_diameter = 100;
+platform_height = 18;
 
 // Amount to chamfer the top edge of the part cutouts
-part_chamfer = -0.75;
+part_chamfer = -2;
 
 // board positions taken from KiCAD model, made relative to board center
 board_center = [150, 150];
@@ -18,17 +18,19 @@ board_center = [150, 150];
 function kicad_to_scad(pos) = [[1, 0], [0, -1]] * (pos - board_center);
 
 module platform(diameter, height) {
-  regular_prism(6, h=height, d=diameter, chamfer2=2, anchor=BOT);
+  shape = regular_ngon(6, id=diameter, rounding=1);
+  offset_sweep(shape, h=height, top=os_chamfer(width=2), anchor=BOT);
 }
 
 // battery holder dimensions from its datasheet
 // https://s3.amazonaws.com/snapeda/datasheet/2462_Keystone.pdf
-// z tolerance (1.01 mm) purposely left out as I want to ensure the component is flush against the board.
-battery_holder_dimensions = [32.92 + 1.01, 59.51 + 1.52, 16];
-echo(battery_holder_dimensions.xy);
+// z height is purposely longer than battery holder.
+// Unlike the other components, the battery holder will be adhered to PCB with
+// double sided tape, so the jig is not responsible for holding it flush
+// against the PCB.
+battery_holder_dimensions = [32.92 + 1.01, 59.51 + 1.52, platform_height + 1];
 module battery_holder() {
   offset_sweep(rect(battery_holder_dimensions.xy, rounding=0.5), h=battery_holder_dimensions.z, top=os_chamfer(width=part_chamfer), anchor=TOP);
-  //cuboid(battery_holder_dimensions, rounding=0.5, edges="Z", anchor=TOP);
 }
 
 // USB-C port's position from the footprint's KiCAD properties
@@ -45,7 +47,7 @@ module usb_c_port() {
 
 // Dimensions from switch's datasheet
 // https://s3.amazonaws.com/snapeda/datasheet/SWS045-030R22TSK_Global_Connector_Technology.pdf
-switch_dimensions = [8.2 + 0.3, 6.9 + 0.3, 4.7];
+switch_dimensions = [8.6 + 0.3, 6.9 + 0.3, 4.8];
 switch_actuator_dimensions = [4.0 + 0.3, 3.0 + 0.25];
 // switch's position, rotation from the footprint's KiCAD properties
 switch_pos = kicad_to_scad([171.65, 158.225]);
@@ -66,8 +68,8 @@ module switch() {
 }
 
 difference() {
-  platform(platform_diameter, battery_holder_dimensions.z);
-  up(battery_holder_dimensions.z) {
+  platform(platform_diameter, platform_height);
+  up(platform_height) {
     battery_holder();
     move(usb_c_port_pos) zrot(usb_c_port_rot) usb_c_port();
     switch();
